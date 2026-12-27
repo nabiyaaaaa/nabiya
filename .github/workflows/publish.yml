@@ -1,0 +1,24 @@
+# Publishes the draft release named "incoming" as the version given, under the name of the bot.
+name: Publish
+on:
+  workflow_dispatch:
+    inputs:
+      version: { required: true, type: string }
+permissions: { contents: write }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      V: ${{ inputs.version }}
+    steps:
+      - run: |
+          set -eu
+          id=$(gh api "repos/$GH_REPO/releases" --jq '[.[] | select(.draft and .name == "incoming")][0].id')
+          gh api "repos/$GH_REPO/releases/$id" --jq .body > note.md
+          asset=$(gh api "repos/$GH_REPO/releases/$id" --jq '[.assets[] | select(.name == "Nabiya.dmg")][0].id')
+          gh api -H 'Accept: application/octet-stream' "repos/$GH_REPO/releases/assets/$asset" > Nabiya.dmg
+          sha256sum Nabiya.dmg
+          gh release create "v$V" --title "Nabiya $V" --notes-file note.md --target main --latest Nabiya.dmg
+          gh api -X DELETE "repos/$GH_REPO/releases/$id"
