@@ -23,11 +23,11 @@ The Mac app needs macOS 13 or later. To see which Mac you have, choose **Apple m
 
 1. Open the `.dmg` and drag **Nabiya** onto **Applications**.
 2. Open **Nabiya** from your Applications folder. macOS will say it can't check it, because it isn't notarized by Apple. Click **Done**.
-3. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to Nabiya. You only have to do this once for each version you download.
+3. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to Nabiya. You only have to do this for versions you download yourself.
 
 A cat then appears on your Dock, and there is a menu for it in the menu bar. Right-click a cat for its own menu.
 
-To update, quit the app, then drag the new version onto Applications and choose **Replace**. Your cats are kept.
+Nabiya looks for a new version once a day and asks before it installs one. To look right away, choose **Check for Updates…** in its menu. If you have 0.7 or older, update by hand: quit the app, then drag the new version onto Applications and choose **Replace**. Your cats are kept both ways.
 
 ### On Windows
 

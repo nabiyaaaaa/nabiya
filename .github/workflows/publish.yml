@@ -1,4 +1,4 @@
-# Publishes the draft release named "incoming" as the version given, under the name of the bot, with all three downloads.
+# Publishes the draft release named "incoming" as the version given, under the name of the bot, with all three downloads and the lists that the Mac app finds them by.
 name: Publish
 on:
   workflow_dispatch:
@@ -15,7 +15,7 @@ jobs:
     steps:
       - run: |
           set -eu
-          files="Nabiya-Apple-Silicon.dmg Nabiya-Intel.dmg Nabiya-Setup.exe"
+          files="Nabiya-Apple-Silicon.dmg Nabiya-Intel.dmg Nabiya-Setup.exe appcast-arm64.xml appcast-x86_64.xml"
           id=$(gh api "repos/$GH_REPO/releases" --jq '[.[] | select(.draft and .name == "incoming")][0].id')
           gh api "repos/$GH_REPO/releases/$id" --jq .body > note.md
           for f in $files; do
