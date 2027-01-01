@@ -7,10 +7,10 @@ Pixel-art cats that live on top of your Mac's Dock or your Windows taskbar.
 | Your computer | Download |
 | --- | --- |
 | Mac with an M1 or newer | **[Nabiya for Apple silicon](https://github.com/nabiyaaaaa/nabiya/releases/latest/download/Nabiya-Apple-Silicon.dmg)** |
-| Any Mac, also with Intel | **[Nabiya for every Mac](https://github.com/nabiyaaaaa/nabiya/releases/latest/download/Nabiya.dmg)** |
-| Windows 10 or 11 | **[Nabiya for Windows](https://github.com/nabiyaaaaa/nabiya/releases/latest/download/Nabiya-Windows.zip)**, the first version |
+| Mac with an Intel processor | **[Nabiya for Intel](https://github.com/nabiyaaaaa/nabiya/releases/latest/download/Nabiya-Intel.dmg)** |
+| Windows 10 or 11 | **[Nabiya for Windows](https://github.com/nabiyaaaaa/nabiya/releases/latest/download/Nabiya-Setup.exe)**, the first version |
 
-The Mac app needs macOS 13 or later.
+The Mac app needs macOS 13 or later. To see which Mac you have, choose **Apple menu → About This Mac**: it says **Chip** for an M1 or newer, and **Processor** for Intel.
 
 - Every cat has its own look, personality and voice.
 - Pet them, play with them, feed them and give them places to sleep. They make friends, and sometimes fight.
@@ -31,12 +31,12 @@ To update, quit the app, then drag the new version onto Applications and choose 
 
 ### On Windows
 
-1. Right-click `Nabiya-Windows.zip` and choose **Extract All**.
-2. Open `Nabiya.exe` in the folder that makes. Windows may warn you, because the app isn't signed. Click **More info**, then **Run anyway**.
+1. Open `Nabiya-Setup.exe`. Windows may warn you, because it isn't signed. Click **More info**, then **Run anyway**.
+2. Leave **Run Nabiya** checked and click **Finish**. Later you find it in the Start menu.
 
 A cat then appears on your taskbar. The menu is behind the cat icon near the clock, which may be hidden under the **^** arrow. Right-click a cat for its own menu.
 
-To update, quit the app and replace the folder with the new one. Your cats are kept.
+To update, quit the app and open the new `Nabiya-Setup.exe`. To remove it, go to **Settings → Apps → Installed apps**. Your cats are kept both times.
 
 ## Coming from version 0.1
 

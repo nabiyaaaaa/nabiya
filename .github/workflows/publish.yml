@@ -15,7 +15,7 @@ jobs:
     steps:
       - run: |
           set -eu
-          files="Nabiya.dmg Nabiya-Apple-Silicon.dmg Nabiya-Windows.zip"
+          files="Nabiya-Apple-Silicon.dmg Nabiya-Intel.dmg Nabiya-Setup.exe"
           id=$(gh api "repos/$GH_REPO/releases" --jq '[.[] | select(.draft and .name == "incoming")][0].id')
           gh api "repos/$GH_REPO/releases/$id" --jq .body > note.md
           for f in $files; do
