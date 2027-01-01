@@ -1,4 +1,4 @@
-# Publishes the draft release named "incoming" as the version given, under the name of the bot.
+# Publishes the draft release named "incoming" as the version given, under the name of the bot, with all three downloads.
 name: Publish
 on:
   workflow_dispatch:
@@ -15,10 +15,14 @@ jobs:
     steps:
       - run: |
           set -eu
+          files="Nabiya.dmg Nabiya-Apple-Silicon.dmg Nabiya-Windows.zip"
           id=$(gh api "repos/$GH_REPO/releases" --jq '[.[] | select(.draft and .name == "incoming")][0].id')
           gh api "repos/$GH_REPO/releases/$id" --jq .body > note.md
-          asset=$(gh api "repos/$GH_REPO/releases/$id" --jq '[.assets[] | select(.name == "Nabiya.dmg")][0].id')
-          gh api -H 'Accept: application/octet-stream' "repos/$GH_REPO/releases/assets/$asset" > Nabiya.dmg
-          sha256sum Nabiya.dmg
-          gh release create "v$V" --title "Nabiya $V" --notes-file note.md --target main --latest Nabiya.dmg
+          for f in $files; do
+            asset=$(gh api "repos/$GH_REPO/releases/$id" --jq "[.assets[] | select(.name == \"$f\")][0].id // empty")
+            [ -n "$asset" ] || { echo "$f is missing"; exit 1; }
+            gh api -H 'Accept: application/octet-stream' "repos/$GH_REPO/releases/assets/$asset" > "$f"
+          done
+          sha256sum $files
+          gh release create "v$V" --title "Nabiya $V" --notes-file note.md --target main --latest $files
           gh api -X DELETE "repos/$GH_REPO/releases/$id"
