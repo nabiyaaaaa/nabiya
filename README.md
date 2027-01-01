@@ -8,7 +8,7 @@ Pixel-art cats that live on top of your Mac's Dock or your Windows taskbar.
 | --- | --- |
 | Mac with an M1 or newer | **[Nabiya for Apple silicon](https://github.com/nabiyaaaaa/nabiya/releases/latest/download/Nabiya-Apple-Silicon.dmg)** |
 | Mac with an Intel processor | **[Nabiya for Intel](https://github.com/nabiyaaaaa/nabiya/releases/latest/download/Nabiya-Intel.dmg)** |
-| Windows 10 or 11 | **[Nabiya for Windows](https://github.com/nabiyaaaaa/nabiya/releases/latest/download/Nabiya-Setup.exe)**, the first version |
+| Windows 10 or 11 | **[Nabiya for Windows](https://github.com/nabiyaaaaa/nabiya/releases/latest/download/Nabiya-Setup.exe)** |
 
 The Mac app needs macOS 13 or later. To see which Mac you have, choose **Apple menu → About This Mac**: it says **Chip** for an M1 or newer, and **Processor** for Intel.
 
@@ -36,7 +36,7 @@ Nabiya looks for a new version once a day and asks before it installs one. To lo
 
 A cat then appears on your taskbar. The menu is behind the cat icon near the clock, which may be hidden under the **^** arrow. Right-click a cat for its own menu.
 
-To update, quit the app and open the new `Nabiya-Setup.exe`. To remove it, go to **Settings → Apps → Installed apps**. Your cats are kept both times.
+Nabiya looks for a new version once a day and asks before it installs one. To look right away, choose **Check for Updates…** in its menu. If you have 0.9 or older, update by hand: quit the app and open the new `Nabiya-Setup.exe`. To remove it, go to **Settings → Apps → Installed apps**. Your cats are kept every time.
 
 ## Coming from version 0.1
 
